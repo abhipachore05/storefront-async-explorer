@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storefront Product Explorer | Async REST &amp; State Caching</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Storefront Catalog Explorer</h1>
+        <p class="subtitle">Live FakeStoreAPI fetch, real-time filtering, sorting, and localStorage cart caching</p>
+      </div>
+      <button id="refresh-btn" type="button" class="btn btn-outline">Refresh API</button>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="catalog-section" aria-labelledby="catalog-heading">
+      <div id="error-banner" class="error-banner" role="alert" hidden>
+        <span id="error-text"></span>
+        <button id="retry-btn" type="button" class="btn btn-small">Retry</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-box">
+          <label for="search-input">Search Products</label>
+          <input id="search-input" type="search" placeholder="Search by title or category..." autocomplete="off" />
+        </div>
+
+        <div class="sort-box">
+          <label for="sort-select">Sort By</label>
+          <select id="sort-select">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+            <option value="title-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="category-tabs" class="tabs-row" role="group" aria-label="Product Categories"></div>
+
+      <div class="status-row">
+        <h2 id="catalog-heading">Products</h2>
+        <span id="result-count" class="muted" aria-live="polite">Loading catalog...</span>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <aside class="cart-panel" aria-labelledby="cart-heading">
+      <div class="cart-header">
+        <h2 id="cart-heading">Saved Cart (<span id="cart-count">0</span>)</h2>
+        <button id="clear-cart-btn" type="button" class="btn btn-small btn-outline">Clear</button>
+      </div>
+      <ul id="cart-list" class="cart-list"></ul>
+      <div class="cart-footer">
+        <span>Total:</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
